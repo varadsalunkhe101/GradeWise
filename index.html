@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f2ed" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8EBD5'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='44' fill='%23194A3C'%3EG%3C/text%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="Calculate semester SGPA and cumulative CGPA using the Sharad Institute of Technology grading policy."
+    />
+    <title>GradeWise | College SGPA &amp; CGPA Calculator</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="GradeWise home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GradeWise</span>
+      </a>
+      <span class="header-caption"
+        >Sharad Institute of Technology · College of Engineering</span
+      >
+    </header>
+
+    <main id="top" class="container page-shell">
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">Sharad Institute grading calculator</p>
+        <h1 id="pageTitle">Calculate SGPA and CGPA</h1>
+        <p class="intro-copy">
+          Enter course credits and grades to calculate your semester result. Save completed semesters to track CGPA.
+        </p>
+      </section>
+
+      <section class="calculator-card" aria-labelledby="sgpaTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Course grades</p>
+            <h2 id="sgpaTitle">SGPA calculator</h2>
+          </div>
+        </div>
+        <p class="section-description">Enter the credits and awarded grade for each course. FF courses count toward SGPA.</p>
+
+        <div class="count-controls semester-controls">
+          <div class="field-group">
+            <label for="semesterSelect">Semester</label>
+            <select id="semesterSelect" class="form-select">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+              <option value="9">Semester 9</option>
+              <option value="10">Semester 10</option>
+              <option value="11">Semester 11</option>
+              <option value="12">Semester 12</option>
+            </select>
+          </div>
+          <div class="field-group count-field">
+            <label for="courseCount">Number of courses</label>
+            <input
+              id="courseCount"
+              class="form-control"
+              type="number"
+              min="1"
+              max="50"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 6"
+            />
+          </div>
+          <button class="btn btn-primary" id="generateCoursesBtn" type="button">
+            Generate courses
+          </button>
+        </div>
+        <p id="sgpaMessage" class="message" role="alert" aria-live="polite"></p>
+        <p
+          id="editingMessage"
+          class="entry-state"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div
+          id="coursesContainer"
+          class="course-list"
+          role="group"
+          aria-label="Course credits and grades"
+        ></div>
+        <div id="courseActions" class="course-actions" hidden>
+          <button class="btn btn-soft" id="addCourseBtn" type="button">
+            Add course
+          </button>
+          <span class="helper-text">Up to 50 courses</span>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="calculateSgpaBtn" type="button">
+            Calculate SGPA
+          </button>
+          <button class="btn btn-soft" id="saveSemesterBtn" type="button">
+            Save semester
+          </button>
+          <button class="btn btn-light" id="resetEntryBtn" type="button">
+            Clear form
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="result-card"
+        aria-labelledby="sgpaResultTitle"
+        aria-live="polite"
+      >
+        <div class="result-main">
+          <p class="eyebrow">Current semester</p>
+          <h2 id="sgpaResultTitle">SGPA</h2>
+          <p id="sgpaResult" class="result-value">0.00</p>
+        </div>
+        <div class="result-details">
+          <div class="metric">
+            <span>Total credits</span><strong id="totalCredits">0</strong>
+          </div>
+          <div class="metric">
+            <span>Number of courses</span><strong id="totalCourses">0</strong>
+          </div>
+          <div class="metric">
+            <span>Weighted grade points</span
+            ><strong id="totalWeightedPoints">0.00</strong>
+          </div>
+          <p id="sgpaSummary" class="calculation-summary">
+            Calculate SGPA after entering credits and grades.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="result-card"
+        aria-labelledby="cgpaResultTitle"
+        aria-live="polite"
+      >
+        <div class="result-main">
+          <p class="eyebrow">Saved course records</p>
+          <h2 id="cgpaResultTitle">Cumulative CGPA</h2>
+          <p id="cgpaResult" class="result-value">—</p>
+        </div>
+        <div class="result-details">
+          <div class="metric">
+            <span>Completed semesters</span
+            ><strong id="semesterTotal">0</strong>
+          </div>
+          <div class="metric">
+            <span>Eligible credits</span><strong id="eligibleCredits">0</strong>
+          </div>
+          <div class="metric">
+            <span>Courses included</span><strong id="eligibleCourseCount">0</strong>
+          </div>
+          <div class="metric">
+            <span>Weighted grade points</span
+            ><strong id="eligibleWeightedPoints">0.00</strong>
+          </div>
+          <div class="metric">
+            <span>Estimated percentage</span
+            ><strong id="percentageResult">—</strong>
+          </div>
+          <p id="cgpaSummary" class="calculation-summary">
+            Save completed semester records to calculate CGPA.
+          </p>
+          <p class="method-note">College conversion: percentage = CGPA × 10. FF courses are excluded from both CGPA totals.</p>
+        </div>
+      </section>
+
+      <section class="calculator-card quick-estimate" aria-labelledby="quickEstimateTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Optional estimate</p>
+            <h2 id="quickEstimateTitle">Quick CGPA estimate</h2>
+          </div>
+        </div>
+        <p class="section-description">
+          Estimate = (previous CGPA + new semester SGPA) ÷ 2. This estimate is separate from the official credit-weighted CGPA above.
+        </p>
+        <div class="count-controls quick-estimate-controls">
+          <div class="field-group">
+            <label for="previousCgpa">Previous CGPA</label>
+            <input id="previousCgpa" class="form-control" type="number" min="0" max="10" step="any" inputmode="decimal" required />
+          </div>
+          <div class="field-group">
+            <label for="newSemesterSgpa">New semester SGPA</label>
+            <input id="newSemesterSgpa" class="form-control" type="number" min="0" max="10" step="any" inputmode="decimal" required />
+          </div>
+          <button class="btn btn-primary" id="calculateEstimateBtn" type="button">Calculate estimate</button>
+        </div>
+        <p id="quickEstimateMessage" class="message" role="alert" aria-live="polite"></p>
+        <output id="quickEstimateResult" class="estimate-result" aria-live="polite" aria-label="Estimated CGPA">—</output>
+      </section>
+
+      <section class="saved-section" aria-labelledby="savedTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stored on this device</p>
+            <h2 id="savedTitle">Semester records</h2>
+          </div>
+          <span id="savedSemesterCount" class="section-index">0 saved</span>
+        </div>
+        <p
+          id="storageMessage"
+          class="storage-message"
+          role="status"
+          aria-live="polite"
+        >
+          Saved records stay in this browser on this device.
+        </p>
+        <div id="savedSemesters" class="saved-semester-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      GradeWise <span aria-hidden="true">·</span> Sharad Institute of
+      Technology, College of Engineering
+    </footer>
+  </body>
+</html>
